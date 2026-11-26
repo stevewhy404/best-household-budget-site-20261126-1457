@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kantong Rumah — Anggaran Rumah Tangga</title>
+<meta name="description" content="Kantong Rumah: catat pemasukan dan pengeluaran keluarga, atur anggaran tiap kategori, dan lihat laporan bulanan — semua tersimpan di peramban Anda, tanpa akun dan tanpa internet.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#/dashboard" aria-label="Kantong Rumah — Beranda">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-text"><strong>Kantong Rumah</strong><small>Anggaran keluarga, rapi setiap bulan</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="#/dashboard" data-route="dashboard">Dasbor</a>
+      <a href="#/transaksi" data-route="transaksi">Transaksi</a>
+      <a href="#/anggaran" data-route="anggaran">Anggaran</a>
+      <a href="#/laporan" data-route="laporan">Laporan</a>
+    </nav>
+    <div class="month-picker">
+      <label for="monthSelect">Bulan</label>
+      <select id="monthSelect" aria-label="Pilih bulan"></select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <section id="view-dashboard" class="view" aria-label="Dasbor">
+    <div class="page-head">
+      <div>
+        <h1>Dasbor <span id="dashMonthLabel"></span></h1>
+        <p class="lede">Uang keluarga bulan ini, sekilas — pemasukan, pengeluaran, dan sisa yang bisa ditabung.</p>
+      </div>
+      <a class="btn primary" href="#/transaksi?baru=1">+ Tambah transaksi</a>
+    </div>
+    <div class="cards" id="summaryCards"></div>
+    <div class="grid-2">
+      <div class="panel">
+        <h2>Pengeluaran per kategori</h2>
+        <canvas id="donutChart" width="520" height="300" role="img" aria-label="Diagram lingkaran pengeluaran per kategori"></canvas>
+        <ul class="legend" id="donutLegend"></ul>
+      </div>
+      <div class="panel">
+        <h2>Anggaran bulan ini</h2>
+        <div id="budgetPreview"></div>
+        <p><a href="#/anggaran">Atur semua anggaran &rarr;</a></p>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Transaksi terbaru</h2>
+      <div id="recentList"></div>
+      <p><a href="#/transaksi">Lihat semua transaksi &rarr;</a></p>
+    </div>
+  </section>
+
+  <section id="view-transaksi" class="view" hidden aria-label="Transaksi">
+    <div class="page-head">
+      <div>
+        <h1>Transaksi</h1>
+        <p class="lede">Semua pemasukan dan pengeluaran keluarga. Cari, saring, ubah, atau hapus — perubahan langsung tersimpan di peramban ini.</p>
+      </div>
+      <button class="btn primary" id="openFormBtn" type="button">+ Tambah transaksi</button>
+    </div>
+    <form class="panel form-card" id="txForm" hidden>
+      <h2 id="formTitle">Transaksi baru</h2>
+      <input type="hidden" id="txId">
+      <div class="form-grid">
+        <label>Jenis
+          <select id="txType">
+            <option value="keluar">Pengeluaran</option>
+            <option value="masuk">Pemasukan</option>
+          </select>
+        </label>
+        <label>Jumlah (Rp)
+          <input id="txAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="cth. 250000" required>
+        </label>
+        <label>Kategori
+          <select id="txCategory"></select>
+        </label>
+        <label>Tanggal
+          <input id="txDate" type="date" required>
+        </label>
+        <label class="span-2">Keterangan
+          <input id="txNote" type="text" maxlength="120" placeholder="cth. Belanja mingguan di pasar" required>
+        </label>
+      </div>
+      <p class="form-error" id="formError" hidden></p>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Simpan transaksi</button>
+        <button class="btn ghost" type="button" id="cancelFormBtn">Batal</button>
+      </div>
+    </form>
+    <div class="panel filters">
+      <label>Cari
+        <input id="filterSearch" type="search" placeholder="Cari keterangan…">
+      </label>
+      <label>Jenis
+        <select id="filterType">
+          <option value="">Semua</option>
+          <option value="masuk">Pemasukan</option>
+          <option value="keluar">Pengeluaran</option>
+        </select>
+      </label>
+      <label>Kategori
+        <select id="filterCategory">
+          <option value="">Semua kategori</option>
+        </select>
+      </label>
+      <button class="btn ghost" type="button" id="resetFiltersBtn">Atur ulang</button>
+    </div>
+    <div class="panel">
+      <p class="muted" id="txCount"></p>
+      <div id="txTableWrap"></div>
+    </div>
+  </section>
+
+  <section id="view-anggaran" class="view" hidden aria-label="Anggaran">
+    <div class="page-head">
+      <div>
+        <h1>Anggaran per kategori</h1>
+        <p class="lede">Tentukan batas belanja tiap kategori untuk bulan berjalan. Bilah menunjukkan berapa persen anggaran yang sudah terpakai.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="budget-total">
+        <div><span class="muted">Total anggaran bulan ini</span><strong id="budgetTotalLabel"></strong></div>
+        <div><span class="muted">Sudah terpakai</span><strong id="budgetUsedLabel"></strong></div>
+        <div><span class="muted">Sisa anggaran</span><strong id="budgetLeftLabel"></strong></div>
+      </div>
+    </div>
+    <div id="budgetList" class="budget-list"></div>
+    <div class="panel tips">
+      <h2>Cara memakai anggaran</h2>
+      <ul>
+        <li>Tetapkan batas dari rata-rata tiga bulan terakhir, bukan dari keinginan.</li>
+        <li>Bila satu kategori melewati batas, pindahkan sisa dari kategori lain — jangan menambah total.</li>
+        <li>Sisihkan tabungan di awal bulan, sebelum belanja lain dimulai.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="view-laporan" class="view" hidden aria-label="Laporan">
+    <div class="page-head">
+      <div>
+        <h1>Laporan bulanan</h1>
+        <p class="lede">Enam bulan terakhir: pemasukan melawan pengeluaran, kategori terbesar, dan catatan yang bisa ditindaklanjuti.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Arus kas enam bulan terakhir</h2>
+      <canvas id="barChart" width="900" height="340" role="img" aria-label="Diagram batang pemasukan dan pengeluaran enam bulan terakhir"></canvas>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <h2>Kategori terbesar bulan ini</h2>
+        <ol class="ranked" id="topCategories"></ol>
+      </div>
+      <div class="panel">
+        <h2>Catatan untuk keluarga</h2>
+        <ul class="notes" id="insightsList"></ul>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Ringkasan per bulan</h2>
+      <div id="monthlyTableWrap"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Kantong Rumah</strong> — situs anggaran rumah tangga. Data contoh keluarga Sartika tinggal di peramban Anda (localStorage) dan bisa diubah atau dihapus kapan saja; situs ini tidak mengirim apa pun ke internet.</p>
+    <p><button class="btn ghost small" type="button" id="resetDataBtn">Kembalikan data contoh</button></p>
+    <p class="muted">Dibuat untuk keluarga yang ingin tahu ke mana perginya setiap rupiah.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="views.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
