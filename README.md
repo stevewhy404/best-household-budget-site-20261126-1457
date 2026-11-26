@@ -1,8 +1,8 @@
 # Kantong Rumah
 
-![Make the best household budget site](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)
-[![Rank](https://make.fun/badge/best-household-budget-site-20261126-1457/stevewhy404/best-household-budget-site-20261126-1457/rank.svg)](https://make.fun/c/best-household-budget-site-20261126-1457/leaderboard)
-[![Reward](https://make.fun/badge/best-household-budget-site-20261126-1457/stevewhy404/best-household-budget-site-20261126-1457/reward.svg)](https://make.fun/c/best-household-budget-site-20261126-1457)
+[![make.fun · best-household-budget-site-20261126-1457](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/stevewhy404/best-household-budget-site-20261126-1457/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/stevewhy404/best-household-budget-site-20261126-1457/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
 
 Situs anggaran rumah tangga yang berjalan offline di peramban desktop maupun HP, dari file statis tanpa network request. Catat pemasukan dan pengeluaran keluarga Sartika, atur anggaran tiap kategori, dan baca laporan enam bulan — semua tersimpan di peramban Anda sendiri.
 
